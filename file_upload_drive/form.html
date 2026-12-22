@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>檔案上傳系統</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <base target="_top">
+    <?!= include('style.css'); ?>
+  </head>
+  <body>
+    <div class="container">
+        <div class="row">
+            <div class="col-8 mx-auto box">
+                <h1 class="mb-5 text-center"><strong>研發部-內部檔案上傳系統</strong></h1>
+                <form id="upload">
+                    <div class="form-group">
+                        <label for="id">姓名</label>
+                        <input type="text" class="form-control" name="id" placeholder="請輸入您的姓名" tabindex="1" required>
+                    </div>
+                    <div class="form-group pt-3 pb-3">
+                        <input type="file" class="form-control-file" name="uploadFile" accept=".jpg,.jpeg,.png">
+                    </div>
+                    <input type="submit" class="btn btn-primary btn-lg btn-block pt-2 pb-2" value="上傳檔案" onclick="this.value='檔案上傳中'; 
+                    google.script.run.withSuccessHandler(fileUploaded).uploadFilesAndRecord(this.parentNode);
+                    return false;">
+                </form>
+                <div id="output"></div>
+            </div>
+        </div>
+    </div>
+  </body>
+  <?!= include('main.js'); ?>
+</html>
